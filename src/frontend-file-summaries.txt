@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component managing view state between booking form and owner dashboard with toast notifications.",
+  "frontend/src/pages/BookingPage.tsx": "Public booking form page with proper actor initialization feedback (loading/error states with retry), validation-first submission logic, and a submit button that is only disabled during actual submission or actor loading, ensuring anonymous users can submit bookings once the system is ready.",
+  "frontend/src/pages/OwnerBookingsPage.tsx": "Admin-only dashboard displaying all bookings with search/filter capabilities, now with improved access control flow that shows pass key entry for authenticated non-admin users.",
+  "frontend/src/components/BrandHeader.tsx": "Shared header component with logo, navigation, and authentication controls used across all pages.",
+  "frontend/src/components/auth/LoginButton.tsx": "Reusable authentication button handling Internet Identity login/logout with loading states.",
+  "frontend/src/components/auth/AccessDeniedScreen.tsx": "Access denied screen shown to unauthenticated users with clear guidance to log in with Internet Identity to access the owner dashboard.",
+  "frontend/src/components/bookings/BookingRowActions.tsx": "Action buttons for each booking row providing click-to-call and SMS compose functionality.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching user profiles and bookings from the backend canister.",
+  "frontend/src/hooks/useOwnerAccess.ts": "Custom hook checking if the current user has admin permissions for owner dashboard access.",
+  "frontend/src/lib/validation/bookingValidation.ts": "Form validation utilities for booking form fields with error message generation.",
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring charcoal/black base and warm amber accents for light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom color tokens, typography, and design system extensions.",
+  "frontend/src/components/auth/OwnerPassKeyEntry.tsx": "Owner pass key entry form component that accepts the pass key (134386), stores it in session storage, and triggers actor reinitialization to verify admin access without page reload using proper React Query cache inspection.",
+  "frontend/src/hooks/useActorInitState.ts": "Custom hook that derives actor initialization state (loading, error, ready) from React Query and provides a retry function to re-attempt actor creation."
+}

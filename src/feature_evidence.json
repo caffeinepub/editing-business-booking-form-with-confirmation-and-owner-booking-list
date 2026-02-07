@@ -1,0 +1,44 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-fix-the-booking-page-so-the-user-can-press-the-submit-booking-button-and-successfully-submit-the-form-in-normal-conditions-including-when-not-logged-in-with-internet-identity-remove-or-correct-any-ui-logic-that-permanently-disables-the-submit-button-due-to-the-backend-actor-being-temporarily-unavailable-and-ensure-the-booking-submission-flow-still-validates-fields-and-calls-the-backend-submitbooking-method",
+      "featureTitle": "Fix the Booking page so the user can press the “Submit Booking” button and successfully submit the form in normal conditions (including when not logged in with Internet Identity). Remove or correct any UI logic that permanently disables the submit button due to the backend actor being temporarily unavailable, and ensure the booking submission flow still validates fields and calls the backend `submitBooking` method.",
+      "files": [
+        "frontend/src/pages/BookingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-clear-user-facing-feedback-for-backend-actor-initialization-state-on-the-booking-page-while-the-actor-is-still-initializing-fetching-show-an-appropriate-loading-state-and-or-message-and-if-actor-initialization-fails-show-a-recoverable-error-state-in-english-that-allows-the-user-to-retry-without-a-full-page-refresh",
+      "featureTitle": "Add clear user-facing feedback for backend actor initialization state on the Booking page: while the actor is still initializing/fetching, show an appropriate loading state and/or message, and if actor initialization fails, show a recoverable error state (in English) that allows the user to retry without a full page refresh.",
+      "files": [
+        "frontend/src/hooks/useActorInitState.ts",
+        "frontend/src/pages/BookingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

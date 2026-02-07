@@ -1,0 +1,76 @@
+{
+  "kind": "build_request",
+  "title": "Fix booking form submit button not clickable and ensure bookings can be submitted",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "text": "Fix the Booking page so the user can press the “Submit Booking” button and successfully submit the form in normal conditions (including when not logged in with Internet Identity). Remove or correct any UI logic that permanently disables the submit button due to the backend actor being temporarily unavailable, and ensure the booking submission flow still validates fields and calls the backend `submitBooking` method.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Please check the code i cannot press submit button please fix all issues"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On the booking form, the “Submit Booking” button is clickable once the page finishes initial load, even for anonymous (not logged in) users.",
+        "Submitting with valid inputs triggers the mutation and calls `submitBooking` on the backend actor.",
+        "Submitting with invalid inputs (missing name/contact/edit type, or invalid contact length) does not call the backend and shows inline validation errors as currently designed.",
+        "The button is not stuck disabled due to `actor` being null while the actor is still loading or due to an actor query error."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Add clear user-facing feedback for backend actor initialization state on the Booking page: while the actor is still initializing/fetching, show an appropriate loading state and/or message, and if actor initialization fails, show a recoverable error state (in English) that allows the user to retry without a full page refresh.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Please check the code i cannot press submit button please fix all issues"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When the backend actor is still being created, the booking form does not appear broken; the user sees a loading indicator or explanatory text in English.",
+        "If actor creation fails, a user-visible error message is shown (English) and the user is given an explicit retry action (e.g., a Retry button) that re-attempts actor creation.",
+        "The submit button state correctly reflects: (a) submitting in progress, (b) actor still loading, (c) actor ready.",
+        "No infinite disabled state occurs; after retry and successful actor creation, submission works."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Verify the backend booking submission endpoint remains publicly accessible and does not require permissions/login, and adjust backend logic only if needed to prevent anonymous booking submissions from being rejected.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6"
+        ],
+        "quotes": [
+          "Please check the code i cannot press submit button please fix all issues"
+        ]
+      },
+      "acceptanceCriteria": [
+        "An anonymous caller can successfully call `submitBooking` and receive a booking id without triggering an authorization trap.",
+        "No changes introduce admin/user permission requirements for booking submission.",
+        "Existing admin-only protections for owner booking list endpoints remain intact."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be modified: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Keep all Motoko logic within the single backend actor (backend/main.mo). Create backend/migration.mo only if persistent state schema changes are required."
+  ],
+  "nonGoals": [
+    "Add new booking fields or change the booking data model beyond what is necessary to fix submission.",
+    "Add external messaging/SMS/WhatsApp automation integrations.",
+    "Replace Internet Identity authentication system (unless separately requested)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

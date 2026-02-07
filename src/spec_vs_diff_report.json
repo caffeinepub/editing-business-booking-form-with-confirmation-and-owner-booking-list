@@ -1,0 +1,24 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T14:02:49.626Z",
+  "summary": "The diff implements an actor-initialization state hook and updates the Booking page submission flow to validate before checking actor readiness, adds loading/error handling with retry semantics, and ensures the backend `submitBooking` method is publicly callable without authorization checks. One notable addition appears unrelated to the stated BuildRequest: new user profile storage and endpoints with authorization traps in the backend.",
+  "missing_requirements": [],
+  "hallucinated_features": [
+    {
+      "description": "Added user profile data model and profile management endpoints (`getCallerUserProfile`, `getUserProfile`, `saveCallerUserProfile`) with authorization enforcement, which are not part of the booking submit button / actor-init feedback / anonymous booking submission scope.",
+      "reason": "BuildRequest focuses on Booking page submit usability (REQ-11), actor initialization feedback and retry (REQ-12), and ensuring anonymous `submitBooking` is allowed (REQ-13). The diff introduces additional backend features unrelated to these requirements.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useActorInitState.ts",
+    "frontend/src/pages/BookingPage.tsx",
+    "project_state.json"
+  ]
+}

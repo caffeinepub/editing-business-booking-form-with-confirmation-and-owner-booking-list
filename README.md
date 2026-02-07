@@ -1,2 +1,3 @@
-# editing-business-booking-form-with-confirmation-and-owner-booking-list
-Exported from Caffeine project: Editing business booking form with confirmation and owner booking list
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

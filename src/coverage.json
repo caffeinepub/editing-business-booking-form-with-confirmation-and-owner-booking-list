@@ -1,0 +1,59 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T14:02:49.629Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 3,
+    "implemented": 2,
+    "items": [
+      {
+        "id": "REQ-11",
+        "summary": "Fix the Booking page so the user can press the “Submit Booking” button and successfully submit the form in normal conditions (including when not logged in with Internet Identity). Remove or correct any UI logic that permanently disables the submit button due to the backend actor being temporarily unavailable, and ensure the booking submission flow still validates fields and calls the backend `submitBooking` method.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/pages/BookingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/pages/BookingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Add clear user-facing feedback for backend actor initialization state on the Booking page: while the actor is still initializing/fetching, show an appropriate loading state and/or message, and if actor initialization fails, show a recoverable error state (in English) that allows the user to retry without a full page refresh.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useActorInitState.ts",
+          "frontend/src/pages/BookingPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useActorInitState.ts",
+          "frontend/src/pages/BookingPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Verify the backend booking submission endpoint remains publicly accessible and does not require permissions/login, and adjust backend logic only if needed to prevent anonymous booking submissions from being rejected.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "build-request.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/hooks/useActorInitState.ts",
+    "frontend/src/pages/BookingPage.tsx",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix Booking submit button disabled state and add actor init feedback + retry",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Ensure the Booking form submit button is usable after initial load (including anonymous users), validate inputs, and submit via backend submitBooking without getting stuck disabled due to temporary actor unavailability.",
+      "acceptanceCriteria": [
+        "On the booking form, the “Submit Booking” button is clickable once the page finishes initial load, even for anonymous (not logged in) users.",
+        "Submitting with valid inputs triggers the mutation and calls `submitBooking` on the backend actor.",
+        "Submitting with invalid inputs (missing name/contact/edit type, or invalid contact length) does not call the backend and shows inline validation errors as currently designed.",
+        "The button is not stuck disabled due to `actor` being null while the actor is still loading or due to an actor query error."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BookingPage.tsx",
+          "operation": "modify",
+          "description": "Adjust submission gating so validation runs before checking actor readiness; update the submit button disabled logic to depend on (a) submission pending and (b) actor initialization state rather than `!actor` alone; ensure valid submissions call `actor.submitBooking(...)` and non-validation failures show a clear toast. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Add clear user feedback for backend actor initialization on the Booking page, including loading and recoverable error states with a retry action.",
+      "acceptanceCriteria": [
+        "When the backend actor is still being created, the booking form does not appear broken; the user sees a loading indicator or explanatory text in English.",
+        "If actor creation fails, a user-visible error message is shown (English) and the user is given an explicit retry action (e.g., a Retry button) that re-attempts actor creation.",
+        "The submit button state correctly reflects: (a) submitting in progress, (b) actor still loading, (c) actor ready.",
+        "No infinite disabled state occurs; after retry and successful actor creation, submission works."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useActorInitState.ts",
+          "operation": "create",
+          "description": "Create a small hook that derives the actor query state (loading vs error vs ready) from React Query (via QueryClient query state for the actor query key) and exposes a `retryActorInit()` function that re-attempts actor creation (invalidate/refetch the actor query). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/BookingPage.tsx",
+          "operation": "modify",
+          "description": "Use the new actor init-state hook and `useActor()` to render: (1) an English loading state while actor is initializing, (2) an English error state when actor initialization fails with a Retry button that calls `retryActorInit()`, and (3) the normal form when ready; ensure the submit button label/disabled state reflects actor loading, actor ready, and submit-in-progress. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

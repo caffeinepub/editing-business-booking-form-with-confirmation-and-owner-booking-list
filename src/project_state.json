@@ -1,0 +1,148 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Build a simple booking app for an editing business where customers enter name, contact number, and edit type, submit the form, see a thank-you message, and the submitted details are forwarded to the business phone number (7889335142).",
+  "architectural_notes": [
+    "Owner/admin access should use a simple passcode (134386) instead of Internet Identity authentication for accessing the Owner page."
+  ],
+  "known_issues": [
+    "Owner page currently not accessible for the user due to Internet Identity/passkey login requirement; user requested switching to passcode 134386.",
+    "Submit button is not clickable / cannot submit the booking form (blocking form submission)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-create-a-public-booking-form-for-the-editing-business-that-collects-customer-name-contact-phone-number-and-edit-type-e-g-gaming-blogging-reel-the-form-must-include-a-submit-button-and-basic-validation-required-fields-phone-number-must-contain-only-digits-and-be-a-reasonable-length",
+      "title": "Create a public booking form for the editing business that collects: customer name, contact phone number, and edit type (e.g., gaming, blogging, reel). The form must include a Submit button and basic validation (required fields; phone number must contain only digits and be a reasonable length).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-on-successful-submission-show-a-confirmation-message-exactly-thank-you-for-your-appointment-we-will-reach-you-as-soon-as-possible-and-clear-reset-the-form-to-prevent-accidental-duplicate-submissions",
+      "title": "On successful submission, show a confirmation message exactly: \"Thank you for your appointment. We will reach you as soon as possible.\" and clear/reset the form to prevent accidental duplicate submissions.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-owner-facing-page-view-in-the-frontend-to-review-submitted-bookings-showing-the-list-in-reverse-chronological-order-with-search-filter-by-contact-number-and-edit-type",
+      "title": "Add an owner-facing page/view in the frontend to review submitted bookings, showing the list in reverse chronological order with search/filter by contact number and edit type.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-because-automatic-sms-whatsapp-forwarding-is-not-supported-without-external-messaging-providers-provide-a-contact-customer-action-for-each-booking-that-helps-the-owner-reach-the-customer-quickly-1-a-click-to-call-link-using-the-customer-s-phone-number-and-2-a-compose-sms-link-that-opens-the-device-sms-app-addressed-to-the-business-number-7889335142-with-the-booking-details-prefilled",
+      "title": "Because automatic SMS/WhatsApp forwarding is not supported without external messaging providers, provide a “Contact customer” action for each booking that helps the owner reach the customer quickly: (1) a click-to-call link using the customer’s phone number, and (2) a “compose SMS” link that opens the device SMS app addressed to the business number 7889335142 with the booking details prefilled.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-cohesive-visual-theme-across-the-app-colors-typography-spacing-components-suitable-for-a-creative-editing-business-avoiding-a-blue-purple-primary-palette-keep-the-ui-clean-and-mobile-friendly",
+      "title": "Apply a cohesive visual theme across the app (colors, typography, spacing, components) suitable for a creative editing business, avoiding a blue/purple primary palette. Keep the UI clean and mobile-friendly.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-brand-image-as-a-static-asset-and-use-it-in-the-header-of-the-booking-page-and-owner-page",
+      "title": "Add a simple brand image as a static asset and use it in the header of the booking page and owner page.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-owner-pass-key-entry-ux-that-lets-the-owner-enter-134386-and-on-success-sets-the-caffeineadmintoken-secret-parameter-value-to-134386-using-the-existing-url-session-parameter-utilities-so-that-the-admin-initialization-is-applied-to-the-actor-on-the-next-authenticated-actor-creation",
+      "title": "Add an owner pass key entry UX that lets the owner enter `134386` and, on success, sets the `caffeineAdminToken` secret parameter value to `134386` using the existing URL/session parameter utilities so that the admin initialization is applied to the actor on the next authenticated actor creation.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-owner-access-gating-and-related-ui-copy-so-that-access-denial-states-clearly-indicate-what-is-missing-login-vs-pass-key-and-guide-the-user-to-complete-the-required-step-s-in-english",
+      "title": "Update the owner access gating and related UI copy so that access denial states clearly indicate what is missing (login vs. pass key) and guide the user to complete the required step(s) in English.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-booking-page-so-the-user-can-press-the-submit-booking-button-and-successfully-submit-the-form-in-normal-conditions-including-when-not-logged-in-with-internet-identity-remove-or-correct-any-ui-logic-that-permanently-disables-the-submit-button-due-to-the-backend-actor-being-temporarily-unavailable-and-ensure-the-booking-submission-flow-still-validates-fields-and-calls-the-backend-submitbooking-method",
+      "title": "Fix the Booking page so the user can press the “Submit Booking” button and successfully submit the form in normal conditions (including when not logged in with Internet Identity). Remove or correct any UI logic that permanently disables the submit button due to the backend actor being temporarily unavailable, and ensure the booking submission flow still validates fields and calls the backend `submitBooking` method.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clear-user-facing-feedback-for-backend-actor-initialization-state-on-the-booking-page-while-the-actor-is-still-initializing-fetching-show-an-appropriate-loading-state-and-or-message-and-if-actor-initialization-fails-show-a-recoverable-error-state-in-english-that-allows-the-user-to-retry-without-a-full-page-refresh",
+      "title": "Add clear user-facing feedback for backend actor initialization state on the Booking page: while the actor is still initializing/fetching, show an appropriate loading state and/or message, and if actor initialization fails, show a recoverable error state (in English) that allows the user to retry without a full page refresh.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Booking form to collect customer name, contact number, and edit type (e.g., gaming, blogging, reel)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Submit button that saves the booking and shows a confirmation message (thank you / we will reach you soon)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Automatically forward submitted booking details to the business phone number (7889335142)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Persist each booking submission in the Motoko backend, storing at minimum: unique id, timestamp, customer name, contact number, and edit type (and optional notes if captured).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Replace Internet Identity/passkey login for the Owner page with a simple numeric passcode login (set pass key to 134386) to access the owner page",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Update the backend access-control initialization secret (\"pass key\") used by the existing `_initializeAccessControlWithSecret` flow so that the valid secret value is exactly `134386`.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Verify the backend booking submission endpoint remains publicly accessible and does not require permissions/login, and adjust backend logic only if needed to prevent anonymous booking submissions from being rejected.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Editing business booking form with confirmation and owner booking list",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
